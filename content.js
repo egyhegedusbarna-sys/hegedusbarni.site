@@ -55,9 +55,7 @@ window.PORTFOLIO_CONTENT = {
   /* Képek elérési útjai a site mappához képest. Csere: írd felül a fájlt a megadott néven. */
   "images": {
     "hero": "images/munkaim-01.jpg",
-    /* Üresen hagyva: a Rólam fotó helye el van rejtve, amíg nincs saját kép.
-       Ha lesz képed, írd ide: "images/rolam-barni.jpg" */
-    "about": ""
+    "about": "images/rolam-barni.JPG"
   },
 
   /* Oldal szövegei. Minden kulcs egy adott helyre kerül az oldalon. */
