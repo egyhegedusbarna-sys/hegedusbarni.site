@@ -246,7 +246,6 @@ window.PORTFOLIO_CONTENT = {
   ],
 
   "gallery": [
-    "images/munkaim-01.jpg",
     "images/munkaim-02.jpg",
     "images/munkaim-03.jpg",
     "images/munkaim-04.jpg",
