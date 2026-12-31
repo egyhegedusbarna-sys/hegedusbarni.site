@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hegedűs Barni – Esküvői fotós</title>
+  <meta name="description" content="Őszinte, érzelmes esküvői pillanatok — feszengésmentes, nyugodt jelenléttel. Esküvői fotó és videó. Munkáim, rólam, csomagok és konzultáció foglalás egy oldalon.">
+  <meta name="theme-color" content="#121210">
+  <link rel="canonical" href="https://hegedusbarni.site/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Hegedűs Barni">
+  <meta property="og:title" content="Hegedűs Barni – Esküvői fotós">
+  <meta property="og:description" content="Őszinte, érzelmes esküvői pillanatok — feszengésmentes, nyugodt jelenléttel. Esküvői fotó és videó, csomagok és konzultációfoglalás egy oldalon.">
+  <meta property="og:url" content="https://hegedusbarni.site/">
+  <meta property="og:image" content="https://hegedusbarni.site/images/munkaim-01.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="857">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hegedűs Barni – Esküvői fotós">
+  <meta name="twitter:description" content="Őszinte, érzelmes esküvői pillanatok — feszengésmentes, nyugodt jelenléttel. Esküvői fotó és videó, csomagok és konzultációfoglalás egy oldalon.">
+  <meta name="twitter:image" content="https://hegedusbarni.site/images/munkaim-01.jpg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-left">
+        <button type="button" class="helper-toggle" id="helperToggle" aria-expanded="false" aria-controls="helperPanel" aria-label="Segédlet">
+          <span class="helper-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <div class="helper-panel" id="helperPanel" hidden>
+          <p class="helper-title">Ugrás az oldalon</p>
+          <nav class="nav" id="mainNav" aria-label="Főmenü">
+            <a href="#munkaim">Munkáim</a>
+            <a href="#rolam">Rólam</a>
+            <a href="#csomagok">Csomagok</a>
+            <a href="#reviews">Vélemények</a>
+            <a href="#faq">GYIK</a>
+            <a class="nav-cta" href="#foglalas">Foglalás</a>
+          </nav>
+          <button type="button" class="helper-missions" id="missionsToggle">
+            <span class="helper-missions-icon" aria-hidden="true">★</span>
+            <span>Küldetések</span>
+            <span class="helper-missions-count" id="missionsCount">0 / 13</span>
+          </button>
+          <p class="helper-note" hidden>Az oldal tartalmát az <a href="admin.html">admin felülettel</a> tudod szerkeszteni.</p>
+        </div>
+      </div>
+      <a class="logo" href="#top">
+        <span>Hegedűs Barni</span>
+        <small data-edit="logo.sub">site weddings</small>
+      </a>
+      <div class="header-tools">
+        <div class="header-contact" aria-label="Kapcsolat">
+          <a class="header-contact-link" data-contact-email href="mailto:egyhegedusbarna@gmail.com" aria-label="E-mail: egyhegedusbarna@gmail.com" title="E-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+          <a class="header-contact-link" data-contact-instagram href="https://www.instagram.com/hegedusbarni.site" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @hegedusbarni.site" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <div class="media-switch" id="mediaSwitch" role="group" aria-label="Média típusa">
+          <span class="media-switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="media-switch-btn is-active" data-media="photo" aria-pressed="true">Fotó</button>
+          <button type="button" class="media-switch-btn" data-media="video" aria-pressed="false">Videó</button>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Világos mód bekapcsolása" aria-pressed="false" title="Világos / sötét mód">
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+          </span>
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Rajtatok a fókusz">
+      <h1 class="visually-hidden">Hegedűs Barni – Esküvői fotós</h1>
+      <div class="hero-frame">
+        <img id="hero-img" src="images/munkaim-01.jpg" alt="Rajtatok a fókusz. – Olyan képeket adok a kezetekbe, amelyekre évek múlva is ugyanazokkal az érzésekkel néztek vissza." width="1600" height="857" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-contact" aria-label="Kapcsolat">
+        <a class="hero-contact-link" data-contact-email href="mailto:egyhegedusbarna@gmail.com" aria-label="E-mail írása: egyhegedusbarna@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <span class="contact-text">egyhegedusbarna@gmail.com</span>
+        </a>
+        <a class="hero-contact-link" data-contact-instagram href="https://www.instagram.com/hegedusbarni.site" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @hegedusbarni.site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+          <span class="contact-text">@hegedusbarni.site</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="munkaim" class="gallery">
+      <div class="wrap">
+        <div class="trust-stats" id="trustStats" aria-label="Számokban"></div>
+        <h2 data-edit="work.title">Munkáim</h2>
+        <p class="section-intro" id="workIntro" data-edit="work.introPhoto">
+          Esküvői pillanatok valódi pároktól — pózolás nélkül, őszinte
+          kapcsolódással és figyelemmel megörökítve. Kattints egy képre a
+          nagyobb nézethez.
+        </p>
+        <div class="media-panel" id="photoPanel">
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <p class="gallery-empty" id="gallery-empty" hidden>Még nincsenek képek a galériában.</p>
+        </div>
+        <div class="media-panel" id="videoPanel" hidden>
+          <div class="film-grid" id="film-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rolam" class="about bio">
+      <div class="wrap about-wrap">
+        <h2 data-edit="about.title">Rólam</h2>
+        <div class="about-grid" id="aboutGrid">
+        <figure class="about-figure" id="aboutFigure">
+          <!-- Rólam fotó: a main.js tölti be a content.js `images.about` mezőjéből.
+               Ha a mező üres, ez a hely rejtve marad (nincs 404-es kérés). -->
+          <img id="about-img" alt="Hegedűs Barni – esküvői fotós" width="900" height="1200" loading="lazy" decoding="async" hidden>
+        </figure>
+        <div class="about-text">
+        <h3 data-edit="about.h1">Miért éppen az esküvők?</h3>
+        <p data-edit="about.p1">
+          Rendkívül szeretek sportolni, alkotni és új embereket megismerni —
+          ezeket minden esküvőn átélem, főleg amilyen súlyúra csinálják
+          manapság ezeket a kamerákat.
+        </p>
+        <p data-edit="about.p2">
+          Viccet félretéve: fiatal fotósként kezdtem, azóta minden esküvővel
+          többet tanulok arról, hogyan lehet egy napot úgy dokumentálni, hogy
+          az igazi maradjon. Friss szemlélettel, de már komoly rutinnal
+          dolgozom: a praktikusságot ötvözöm azzal, hogy tényleg érdekel a ti
+          sztoritok.
+        </p>
+        <p data-edit="about.p3">
+          Régen dolgoztam étteremben is egy kemény napig (!), aztán kiderült,
+          hogy 500 Ft-os órabért akartak rám sózni, úgyhogy gyorsan új meló
+          után kutattam. Egy éven keresztül egy hazai profi esküvői szolgáltató
+          asszisztenseként dolgoztam, miközben egy marketing cégben is munkát
+          vállaltam operatőrként és vágóként. Azóta felköltöztem Kecskemétről,
+          és kreatív szakemberként vállalkozom Budapesten és környékén.
+          Szabadidőmben szeretek emberekhez kapcsolódni, vlogokat készíteni és
+          koncertekre járni, fullos zenéket hallgatni, és azokhoz
+          videóklippeket csinálni.
+        </p>
+        <p data-edit="about.p4">
+          A kreatív önkifejezés mindig is érdekelt, és mióta rájöttem, hogy
+          mennyire szociális személyiségem van (régen nagyon sokat szorongtam),
+          azóta imádok érzelmileg kapcsolódni, elmesélni mások történeteit és
+          mély érzéseit — minden egyes esküvőben ezt megtalálom. Kezdve azoktól
+          a pároktól, akik nem mutatják az érzéseiket, azokig, akik Golden
+          Retriever módra egymást ölelve ugrálnak. Ha már Golden Retriever:
+          oda vagyok a kisállatokért és a gyerekekért, és elvileg még érzékem
+          is van hozzájuk.
+        </p>
+        <h3 data-edit="about.h2">Végig ott vagyok veletek</h3>
+        <p data-edit="about.p5">
+          Számtalan esküvőt tudok a hátam mögött, és mindegyik arra világított
+          rá, mennyire egyedi a ti történetetek. Veletek vagyok a nap
+          legszorongósabb pillanatától a legboldogabbig. Végig ott vagyok
+          veletek, és megörökítem a pillanataitokat, hogy nektek csak egymással
+          kelljen foglalkoznotok. Megvan már a napotok komplexitása a fejemben,
+          de rugalmasan kezelem, ha ti máshogy szeretnétek. A problémákat hamar
+          megoldom, és mindent megteszek, hogy a lehető legjobb élményetek
+          legyen.
+        </p>
+        <h3 data-edit="about.h3">Kinek ajánlom?</h3>
+        <p data-edit="about.p6">
+          Pároknak, akik között megvan az összhang, és baromira jó képeket
+          szeretnének visszalátni. Barni vagyok, és azt szeretném, hogy
+          örömmel mutogasd majd a gyermekeidnek is az esküvődről készült
+          emlékeket.
+        </p>
+        <p>
+          <a class="btn" href="#foglalas" data-edit="about.cta">Konzultáció foglalása</a>
+        </p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="csomagok" class="packages">
+      <div class="wrap">
+        <h2 data-edit="packages.title">Csomagok</h2>
+        <p class="section-intro" id="packageIntro" data-edit="packages.introPhoto">
+          Nem csupán órákat és képeket kaptok, hanem a napotok ritmusához
+          illeszkedő, nyugodt és feszengésmentes figyelmet. Az árakról és a
+          szabad dátumokról a kötetlen konzultáción adok pontos képet.
+        </p>
+        <ul class="package-grid" id="packagePhotoGrid"></ul>
+        <ul class="package-grid" id="packageVideoGrid" hidden></ul>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+      <div class="wrap">
+        <h2 data-edit="reviews.title">Párok visszajelzései</h2>
+        <div class="bubbles-shell" id="bubblesRoot">
+          <p class="stories-intro-strip" id="storiesIntroStrip" data-edit="reviews.intro">Párok, akikkel együtt éltük át a nagy napot — őszinte visszajelzések a hangulatról, a figyelemről és az átadott emlékekről.</p>
+
+          <div class="page-turn-track" aria-hidden="true">
+            <div class="page-turn-bar" id="pageTurnBar"></div>
+          </div>
+
+          <div class="stage-wrap">
+            <button type="button" class="side-arrow-btn prev" id="sidePrevBtn" aria-label="Előző vélemények">&#8592;</button>
+
+            <div class="bubbles-grid" id="bubblesGrid" aria-live="polite"></div>
+
+            <button type="button" class="side-arrow-btn next" id="sideNextBtn" aria-label="Következő vélemények">&#8594;</button>
+          </div>
+
+          <div class="mobile-arrow-row" id="mobileArrowRow">
+            <button type="button" class="side-arrow-btn prev" id="mobilePrevBtn" aria-label="Előző vélemények">&#8592;</button>
+            <div class="pagination-caption" id="mobilePageLabel" style="margin-top:0;"></div>
+            <button type="button" class="side-arrow-btn next" id="mobileNextBtn" aria-label="Következő vélemények">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="wrap">
+        <header class="node-flow-header">
+          <div class="node-flow-eyebrow" data-edit="process.eyebrow">Folyamat</div>
+          <h2 class="node-flow-title" data-edit="process.title">Így dolgozunk együtt</h2>
+        </header>
+
+        <div class="nodes-row" id="processNodes"></div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <header class="faq-header">
+          <h2 class="faq-title" id="faq-heading" data-edit="faq.title">Gyakran Ismételt Kérdések</h2>
+          <div class="faq-divider"></div>
+        </header>
+        <div class="faq-grid" id="faqGrid">
+          <details class="faq-card" open>
+            <summary class="faq-summary">
+              <span class="faq-num">01</span>
+              <span class="faq-question">Mi egyáltalán nem vagyunk fotogének, és feszengünk a kamera előtt. Mit tegyünk?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Ez a legjobb hír, amit mondhattok – a legtöbb pár, akit a portfóliómban láttok, pontosan ugyanígy indult! A „fotogénség” nem egy veleszületett szupererő, hanem a megfelelő légkör eredménye. Az én dolgom nem az, hogy merev pózokba kényszerítselek titeket, hanem az, hogy olyan játékos, laza helyzeteket teremtsek, ahol néhány perc alatt teljesen elfelejtitek, hogy ott a fényképezőgép. Nektek csak egymásra kell figyelnetek, a többit bízzátok rám.</p></div>
+          </details>
+          <details class="faq-card">
+            <summary class="faq-summary">
+              <span class="faq-num">02</span>
+              <span class="faq-question">Hogyan tudnak spontánnak és természetesnek tűnni a képek, ha közben mégis irányítasz minket?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>A természetes pillanatok nem a véletlen művei, hanem a jó előkészítésé. Én nem azt fogom mondani, hogy „nézzetek a kamerába és mosolyogjatok”, hanem apró impulzusokat adok: elindítalak titeket egy sétára, súgok egy vicces feladatot, vagy megkérlek, hogy meséljétek el egymásnak az első randitokat. Én a fényekre és a szögekre figyelek, ti pedig megélitek a pillanatot – így születnek meg a valódi, őszinte nevetések a fotókon.</p></div>
+          </details>
+          <details class="faq-card">
+            <summary class="faq-summary">
+              <span class="faq-num">03</span>
+              <span class="faq-question">Mi történik, ha az első 10 percben mégis görcsösnek érezzük magunkat?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Ez teljesen normális, sőt, szinte kötelező! Senki sem születik úgy, hogy azonnal profi modellként mozog egy idegen lencse előtt. Pontosan ezért nem kapkodunk az elején: hagyunk időt arra, hogy ráhangolódjunk egymásra, beszélgessünk, nevessünk egy jót, és mire észbe kaptok, már túl is vagytok a kezdeti lámpalázon.</p></div>
+          </details>
+          <details class="faq-card">
+            <summary class="faq-summary">
+              <span class="faq-num">04</span>
+              <span class="faq-question">Megkaphatjuk a nyers (RAW), retusálatlan fotókat is?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Nyers fájlokat nem adok át, és ennek nagyon egyszerű oka van: a nyers kép olyan, mint egy félkész sütemény tésztája. A fotózás csak a munka fele; a másik fele az a színvilág, fényelés és hangulati utómunka, ami miatt beleszerettetek a képeimbe. Cserébe viszont garantálom, hogy nem használok műanyag, természetellenes bőrretust – ti magatok lesztek a képeken, csak a lehető legszebb fényekben és tónusokban.</p></div>
+          </details>
+          <details class="faq-card">
+            <summary class="faq-summary">
+              <span class="faq-num">05</span>
+              <span class="faq-question">Ha ennyire laza a hangulat, hogyan biztosítod, hogy a nagy nap fontos pillanatai ne maradjanak le?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>A felszabadult stílusom a hangulatteremtésre vonatkozik, a munkámban viszont maximálisan precíz vagyok. A fotózás előtt minden részletet átbeszélünk, közösen átnézzük a forgatókönyvet, és írásos szerződéssel biztosítjuk a kereteket. (ha ezt olvasod, kuponkódot kaptál jegyesfotózásra <span class="coupon-badge">LAZA20</span>). Így a nagy napon nektek már tényleg csak az ünnepléssel kell foglalkoznotok.</p></div>
+          </details>
+          <details class="faq-card">
+            <summary class="faq-summary">
+              <span class="faq-num">06</span>
+              <span class="faq-question">Hogyan tudjuk lefoglalni a dátumot, és mi a következő lépés?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer"><p>Írjatok nekem pár sort magatokról és a tervezett időpontról! Ezután egy kötetlen online vagy személyes kávézás mellett megismerkedünk, hogy lássuk, megvan-e köztünk az a bizonyos kémia. Ha mindketten úgy érezzük, hogy szuper lesz a közös munka, a szerződés aláírásával és a foglaló rendezésével hivatalosan is beírjuk a dátumot a naptárba.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="foglalas" class="booking">
+      <div class="wrap">
+        <h2 data-edit="booking.title">Konzultáció foglalás</h2>
+        <p class="section-intro" data-edit="booking.intro">
+          Nézzük meg, szabad-e a dátumotok! Foglalj egy rövid, kötetlen
+          konzultációt, és beszéljük át, milyen napot képzeltek el — nyomás és
+          feszengés nélkül. A konzultációk kedden, szerdán és csütörtökön
+          11:00–15:00 és 17:00–19:00 között érhetők el. 24–48 órán belül
+          felveszem veletek a kapcsolatot.
+        </p>
+        <div class="booking-embed">
+          <iframe
+            id="booking-frame"
+            class="booking-frame"
+            src="about:blank"
+            title="Konzultáció foglalás – Hegedűs Barni"
+            loading="lazy"
+            allow="clipboard-write; fullscreen"
+          ></iframe>
+        </div>
+        <p class="booking-consent-note" id="bookingConsentNote" hidden>
+          A foglalási űrlap külső (Google) tartalom, ezért csak akkor töltődik be, ha engedélyezed.
+          <button type="button" class="booking-consent-allow" id="bookingConsentAllow">Sütik engedélyezése</button>
+          vagy nyisd meg külön lapon a lentebbi linket.
+        </p>
+        <p class="form-note">
+          <span data-edit="booking.note">Ha a foglalási felület nem jelenne meg itt, nyisd meg külön lapon:</span>
+          <a id="booking-link" href="#foglalas" target="_blank" rel="noopener" data-edit="booking.linkLabel">Konzultáció foglalása</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-legal-title" data-edit="footer.legalTitle">Jogi és adatvédelmi információk</p>
+      <nav class="footer-legal-links" aria-label="Jogi és adatvédelmi információk">
+        <a href="jog.html#impresszum">Impresszum</a>
+        <a href="jog.html#adatkezeles">Adatkezelés</a>
+        <a href="jog.html#sutik">Sütik</a>
+        <a href="jog.html#aszf">Általános szerződési feltételek</a>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> <span data-edit="footer.text">Hegedűs Barni – Esküvői fotó és videó</span></p>
+    </div>
+  </footer>
+
+  <!-- Részletes vélemény -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalCoupleName">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="couple-name" id="modalCoupleName"></div>
+          <div class="couple-sub" id="modalMeta"></div>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn">Bezárás ✕</button>
+      </div>
+      <blockquote class="bubble-quote" id="modalQuote"></blockquote>
+      <p class="bubble-text" id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Nagyított kép">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Bezárás">×</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Előző kép">‹</button>
+      <figure class="lightbox-figure">
+        <img alt="" id="lightbox-img" width="1600" height="1067">
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Következő kép">›</button>
+    </div>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Vissza a tetejére" title="Vissza a tetejére">&#8593;</button>
+
+  <!-- Süti sáv -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Süti beállítások" hidden>
+    <p class="cookie-text">Az oldal saját mérő sütit nem használ. A foglalási űrlap a Google szervereiről töltődik be. Engedélyezed, hogy betöltődjön? A részletek a lábléc süti tájékoztatójában vannak.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn cookie-accept" id="cookieAccept">Elfogadom</button>
+      <button type="button" class="cookie-decline" id="cookieDecline">Csak a szükségeset</button>
+    </div>
+  </div>
+
+  <!-- Küldetések -->
+  <div class="modal-backdrop hidden" id="missionsModal" role="dialog" aria-modal="true" aria-labelledby="missionsTitle">
+    <div class="modal-card missions-card">
+      <div class="modal-header">
+        <div>
+          <div class="missions-eyebrow">Teljesítmények</div>
+          <h2 class="missions-title" id="missionsTitle">Küldetések</h2>
+          <p class="missions-progress" id="missionsProgress"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeMissionsBtn">Bezárás ✕</button>
+      </div>
+      <ul class="missions-list" id="missionsList"></ul>
+      <p class="missions-secret-hint" id="missionsSecretHint">Rejtett küldetések: foglalj konzultációt, hogy lásd őket.</p>
+    </div>
+  </div>
+
+  <!-- Teljesítmény felugrások -->
+  <div class="achievement-stack" id="achievementStack" role="status" aria-live="polite" aria-relevant="additions"></div>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

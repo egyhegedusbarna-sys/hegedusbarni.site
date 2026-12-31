@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogi és adatvédelmi információk – Hegedűs Barni</title>
+  <meta name="description" content="Impresszum, adatkezelési tájékoztató, süti tájékoztató és általános szerződési feltételek – Hegedűs Barni esküvői fotós.">
+  <meta name="theme-color" content="#2b2320">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hegedusbarni.site/jog.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --devlog-wall: #2b2320;
+      --devlog-face: #4a3730;
+      --devlog-steel-1: #d5cfc2;
+      --devlog-steel-2: #b3ab9d;
+      --devlog-steel-3: #8c857a;
+      --devlog-paper: #efe6d4;
+      --devlog-ink: #2a211c;
+      --devlog-paper-muted: #6c6055;
+      --devlog-gold: #c2a06b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #d9cec5;
+      font-family: "Inter", system-ui, sans-serif;
+      background-color: var(--devlog-wall);
+      /* Fal: sötét, szemcsés háttér. A zaj SVG-ből jön, nem képfájlból. */
+      background-image:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.6) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #322824 0%, #241d1a 100%);
+      background-size: auto, 260px 260px, auto;
+      background-attachment: fixed;
+    }
+
+    /* ---------- Fejléc ---------- */
+
+    .dl-head {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+      background: linear-gradient(180deg, rgba(20, 15, 13, 0.92), rgba(20, 15, 13, 0.5) 70%, rgba(20, 15, 13, 0));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .dl-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      color: #f2e9df;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .dl-mark-here {
+      color: #a99a8d;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .dl-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .dl-nav a {
+      color: #cbbdb1;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .dl-nav a:hover,
+    .dl-nav a:focus-visible {
+      color: #f3e7d8;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Szekrény és fiókok ---------- */
+
+    .dl-cabinet {
+      display: grid;
+      /* A fiókok élüktől élükig érnek, köztük csak egy vékony rés van,
+         mint egy valódi szekrényen. */
+      gap: 4px;
+      padding: 0 0 clamp(2rem, 5vw, 3rem);
+      margin: 0;
+    }
+
+    .dl-drawer {
+      display: grid;
+      /* A fiók belseje zárva 0fr, nyitva 1fr. A fiók lapja természetes
+         folyásban lejjebb csúszik, ahogy a belső rész kinyílik. */
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      scroll-margin-top: 5rem;
+    }
+
+    .dl-drawer[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+
+    .dl-drawer-body {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .dl-interior {
+      position: relative;
+      padding: clamp(1rem, 2.5vw, 1.6rem) clamp(0.75rem, 2.5vw, 1.6rem) 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0, rgba(0, 0, 0, 0.25) 2.5rem, rgba(0, 0, 0, 0.12)),
+        linear-gradient(180deg, #2c2320, #372b26);
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.6);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .dl-paper {
+      padding: clamp(1.1rem, 2.6vw, 2rem);
+      border-radius: 3px;
+      color: var(--devlog-ink);
+      background-color: var(--devlog-paper);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(214, 201, 176, 0.45)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.22'/%3E%3C/svg%3E");
+      background-size: auto, 140px 140px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+      margin-bottom: clamp(0.9rem, 2vw, 1.3rem);
+    }
+
+    .dl-paper-meta {
+      margin: 0 0 0.35rem;
+      color: #8a7355;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .dl-paper h2 {
+      margin: 0 0 0.3rem;
+      color: var(--devlog-ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .dl-paper-date {
+      margin: 0 0 1.1rem;
+      color: var(--devlog-paper-muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+    }
+
+    .dl-paper-text p {
+      margin: 0 0 0.7rem;
+      font-size: 0.92rem;
+      line-height: 1.68;
+      max-width: 76ch;
+    }
+
+    .dl-paper-text p:last-child { margin-bottom: 0; }
+
+    .dl-foot {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 3.5rem);
+      color: #a99a8d;
+      font-size: 0.82rem;
+    }
+
+    .dl-foot a { color: var(--devlog-gold); text-decoration: none; }
+    .dl-foot a:hover { text-decoration: underline; }
+
+    /* A fiók lapja: fa felület, középen acél névtáblával. */
+    .dl-face {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 132px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      cursor: pointer;
+      background-color: var(--devlog-face);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.25)),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, rgba(255, 255, 255, 0.03) 1px 4px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.35'/%3E%3C/svg%3E");
+      background-size: auto, auto, 220px 220px;
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.5),
+        0 5px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dl-face:hover { filter: brightness(1.06); }
+
+    .dl-face:focus-visible {
+      outline: 2px solid rgba(215, 190, 150, 0.85);
+      outline-offset: 3px;
+    }
+
+    .dl-plaque {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(78%, 320px);
+      padding: 0.85rem 1.1rem;
+      border-radius: 5px;
+      background: linear-gradient(180deg, var(--devlog-steel-1) 0%, var(--devlog-steel-2) 48%, var(--devlog-steel-3) 100%);
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.55) inset,
+        0 -1px 0 rgba(0, 0, 0, 0.35) inset;
+    }
+
+    .dl-plaque::before,
+    .dl-plaque::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e6e0d3, #8b857a 70%, #625c53);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .dl-plaque::before { left: 7px; }
+    .dl-plaque::after { right: 7px; }
+
+    .dl-plaque-window {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.9rem;
+      overflow: hidden;
+      background-color: var(--devlog-paper);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(213, 201, 178, 0.6));
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.42);
+    }
+
+    .dl-plaque-label {
+      color: var(--devlog-ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    /* A fogantyú gomb a tábla alatt. */
+    .dl-knob {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #e3ddd0, #9b948a 58%, #625c53);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 600px) {
+      .dl-face { height: 112px; }
+      .dl-plaque { width: 88%; }
+      .dl-plaque-label { font-size: 0.78rem; }
+      .dl-nav { gap: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dl-drawer { transition: none; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .dl-head { position: static; background: none; }
+      .dl-nav, .dl-knob { display: none; }
+      .dl-drawer { grid-template-rows: 1fr; }
+      .dl-face { background: none; box-shadow: none; height: auto; padding: 0.5rem 0; }
+      .dl-plaque { background: none; box-shadow: none; }
+      .dl-paper { box-shadow: none; background: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dl-head">
+    <a class="dl-mark" href="index.html">
+      <span>Hegedűs Barni</span>
+      <span class="dl-mark-here">Jogi</span>
+    </a>
+    <nav class="dl-nav" aria-label="Navigáció">
+      <a href="index.html">Vissza az oldalra</a>
+    </nav>
+  </header>
+
+  <h1 class="sr-only">Jogi és adatvédelmi információk</h1>
+
+  <main class="dl-cabinet" id="cabinet"></main>
+
+  <p class="dl-foot">
+    Kérdésed van? Írj ide:
+    <a href="mailto:egyhegedusbarna@gmail.com">egyhegedusbarna@gmail.com</a>
+  </p>
+
+  <script src="legal.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var list = Array.isArray(window.PORTFOLIO_LEGAL) ? window.PORTFOLIO_LEGAL : [];
+      var cabinet = document.getElementById('cabinet');
+      if (!cabinet || !list.length) return;
+
+      cabinet.innerHTML = list.map(function (item, i) {
+        var id = item.anchor || 'dok-' + (i + 1);
+        var paras = (Array.isArray(item.body) ? item.body : []).map(function (p) {
+          return '<p>' + esc(p) + '</p>';
+        }).join('');
+        return '<article class="dl-drawer" id="' + esc(id) + '" data-open="false">' +
+          '<div class="dl-drawer-body" id="' + esc(id) + '-body">' +
+            '<div class="dl-interior">' +
+              '<div class="dl-paper">' +
+                (item.meta ? '<p class="dl-paper-meta">' + esc(item.meta) + '</p>' : '') +
+                '<h2>' + esc(item.title || '') + '</h2>' +
+                (item.date ? '<p class="dl-paper-date">Hatályos: ' + esc(item.date) + '</p>' : '') +
+                '<div class="dl-paper-text">' + paras + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="dl-face" aria-expanded="false" aria-controls="' + esc(id) + '-body" data-target="' + esc(id) + '">' +
+            '<span class="dl-plaque">' +
+              '<span class="dl-plaque-window">' +
+                '<span class="dl-plaque-label">' + esc(item.title || '') + '</span>' +
+              '</span>' +
+              '<span class="dl-knob" aria-hidden="true"></span>' +
+            '</span>' +
+          '</button>' +
+          '</article>';
+      }).join('');
+
+      function setOpen(drawer, open) {
+        drawer.setAttribute('data-open', open ? 'true' : 'false');
+        var face = drawer.querySelector('.dl-face');
+        if (face) face.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      cabinet.addEventListener('click', function (event) {
+        var face = event.target.closest('.dl-face');
+        if (!face) return;
+        var drawer = face.closest('.dl-drawer');
+        if (!drawer) return;
+        var open = drawer.getAttribute('data-open') !== 'true';
+        setOpen(drawer, open);
+        /* Mindig egy fiók van nyitva: a többi bezárul. */
+        if (open) {
+          Array.prototype.forEach.call(cabinet.querySelectorAll('.dl-drawer'), function (other) {
+            if (other !== drawer) setOpen(other, false);
+          });
+        }
+      });
+
+      /* Ugrópont (#adatkezeles): a megfelelő fiók kinyílik. */
+      function openFromHash() {
+        var id = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target || !target.classList.contains('dl-drawer')) return;
+        Array.prototype.forEach.call(cabinet.querySelectorAll('.dl-drawer'), function (other) {
+          setOpen(other, other === target);
+        });
+        /* A fiók előbb kinyílik, csak utána gördül a képbe, különben a
+           nyitás előtti nulla magassághoz igazodna a görgetés. */
+        window.setTimeout(function () {
+          target.scrollIntoView({ block: 'start' });
+        }, 80);
+      }
+
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+    })();
+  </script>
+</body>
+</html>
