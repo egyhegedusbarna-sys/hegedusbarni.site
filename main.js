@@ -1361,11 +1361,29 @@
       if (bookingFrame.getAttribute('src') === CONTENT.bookingUrl) return;
       bookingFrame.src = CONTENT.bookingUrl;
     };
+    /* Google Analytics 4: csak a süti hozzájárulás után töltődik be. */
+    var ANALYTICS_ID = 'G-MKC8DCZ9D5';
+    var analyticsLoaded = false;
+    var loadAnalytics = function () {
+      if (analyticsLoaded || !ANALYTICS_ID) return;
+      analyticsLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ANALYTICS_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_ID);
+      document.head.appendChild(s);
+    };
     var applyConsent = function () {
       var accepted = consent === 'accepted';
       if (bookingEmbed) bookingEmbed.hidden = !accepted;
       if (consentNote) consentNote.hidden = accepted;
-      if (accepted) loadBooking();
+      if (accepted) {
+        loadBooking();
+        loadAnalytics();
+      }
     };
     var setConsent = function (value) {
       consent = value;
