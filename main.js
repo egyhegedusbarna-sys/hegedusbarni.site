@@ -897,15 +897,66 @@
       });
     }
 
-    function stepPage(delta) {
-      var totalPages = Math.max(1, Math.ceil(reviews.length / itemsPerPage));
-      if (totalPages <= 1) return;
-      var nextPage = state.currentPage + delta;
-      if (nextPage > totalPages) nextPage = 1;
-      if (nextPage < 1) nextPage = totalPages;
-      state.turnDirection = delta >= 0 ? 'next' : 'prev';
-      state.currentPage = nextPage;
-      renderBubbles(true);
+    var AUTO_MS = 4200;
+    var direction = 1;
+    var autoTimer = null;
+    var track = null;
+    var reducedMotion = false;
+    try { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
+
+    function totalPages() {
+      return Math.max(1, Math.ceil(reviews.length / itemsPerPage));
+    }
+
+    function goToPage(page, animate) {
+      var pages = totalPages();
+      if (pages <= 1) return;
+      state.currentPage = page;
+      if (track) {
+        if (!animate) track.style.transition = 'none';
+        track.style.transform = 'translateX(' + (-(page - 1) * 100) + '%)';
+        if (!animate) {
+          void track.offsetWidth;
+          track.style.transition = '';
+        }
+      }
+      if (animate) triggerPageTurnBar();
+    }
+
+    function stepPage(delta, fromAuto) {
+      var pages = totalPages();
+      if (pages <= 1) return;
+      if (delta > 0) direction = 1;
+      else if (delta < 0) direction = -1;
+      var next = state.currentPage + delta;
+      if (fromAuto) {
+        if (next > pages) { direction = -1; next = pages - 1; }
+        else if (next < 1) { direction = 1; next = 2; }
+      } else {
+        if (next > pages) next = 1;
+        if (next < 1) next = pages;
+      }
+      if (next === state.currentPage) return;
+      state.turnDirection = next > state.currentPage ? 'next' : 'prev';
+      goToPage(next, true);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (reducedMotion || totalPages() <= 1) return;
+      autoTimer = setInterval(function () {
+        if (document.hidden) return;
+        if (el.detailModal && !el.detailModal.classList.contains('hidden')) return;
+        if (bubblesGrid.matches(':hover') || bubblesGrid.contains(document.activeElement)) return;
+        stepPage(direction, true);
+      }, AUTO_MS);
     }
 
     function triggerPageTurnBar() {
@@ -924,82 +975,98 @@
       if (el.mobileArrowRow) el.mobileArrowRow.classList.toggle('hidden', !hasMultiple);
     }
 
-    function renderBubbles(animatePage) {
-      var totalPages = Math.max(1, Math.ceil(reviews.length / itemsPerPage));
-      if (state.currentPage > totalPages) state.currentPage = totalPages;
+    function buildItem(rev, idx) {
+      var item = document.createElement('div');
+      item.className = 'bubble-item' + (rev.featured ? ' featured' : '');
+      item.style.setProperty('--i', String(idx));
 
-      var start = (state.currentPage - 1) * itemsPerPage;
-      var pageItems = reviews.slice(start, start + itemsPerPage);
+      var rating = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+      var stars = new Array(rating + 1).join('&#9733;');
+      var initials = getInitials(rev.coupleName);
+      var photo = typeof rev.photoUrl === 'string' ? rev.photoUrl.trim() : '';
 
-      bubblesGrid.classList.remove('page-turn-next', 'page-turn-prev');
-      if (animatePage) {
-        void bubblesGrid.offsetWidth;
-        bubblesGrid.classList.add(state.turnDirection === 'prev' ? 'page-turn-prev' : 'page-turn-next');
-        triggerPageTurnBar();
+      item.innerHTML =
+        '<div class="speech-bubble">' +
+          '<div class="bubble-top">' +
+            '<span class="stars" aria-label="' + rating + ' csillag">' + stars + '</span>' +
+            '<span class="cat-tag ' + getCatClass(rev.category) + '">' + escapeHtml(rev.category || 'Esküvő') + '</span>' +
+          '</div>' +
+          (rev.pullQuote ? '<blockquote class="bubble-quote">' + escapeHtml(rev.pullQuote) + '</blockquote>' : '') +
+          '<p class="bubble-text">' + escapeHtml(rev.fullText) + '</p>' +
+          '<button type="button" class="expand-btn">Teljes vélemény &#8599;</button>' +
+        '</div>' +
+        '<div class="couple-row">' +
+          '<div class="couple-photo" aria-hidden="true">' +
+            (photo
+              ? '<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(rev.coupleName) + '" data-initials="' + escapeHtml(initials) + '" />'
+              : escapeHtml(initials)) +
+          '</div>' +
+          '<div class="couple-details">' +
+            '<div class="couple-name">' + escapeHtml(rev.coupleName) + '</div>' +
+            '<div class="couple-sub">' + escapeHtml(rev.weddingMeta) + '</div>' +
+          '</div>' +
+        '</div>';
+
+      var photoImg = item.querySelector('.couple-photo img');
+      if (photoImg) {
+        photoImg.addEventListener('error', function () {
+          photoImg.parentElement.textContent = photoImg.getAttribute('data-initials') || '';
+        });
       }
 
-      bubblesGrid.innerHTML = '';
+      item.querySelector('.expand-btn').addEventListener('click', function () {
+        openDetailModal(rev, this);
+      });
+      return item;
+    }
 
-      if (pageItems.length === 0) {
+    function renderBubbles() {
+      var pages = totalPages();
+      if (state.currentPage > pages) state.currentPage = pages;
+
+      bubblesGrid.innerHTML = '';
+      track = null;
+
+      if (reviews.length === 0) {
         bubblesGrid.innerHTML = '<div class="empty-state">Még nincs megjeleníthető vélemény.</div>';
         syncArrows(0, 1);
         return;
       }
 
-      pageItems.forEach(function (rev, idx) {
-        var item = document.createElement('div');
-        item.className = 'bubble-item' + (rev.featured ? ' featured' : '');
-        item.style.setProperty('--i', String(idx));
-
-        var rating = Math.min(5, Math.max(1, Number(rev.rating) || 5));
-        var stars = new Array(rating + 1).join('&#9733;');
-        var initials = getInitials(rev.coupleName);
-        var photo = typeof rev.photoUrl === 'string' ? rev.photoUrl.trim() : '';
-
-        item.innerHTML =
-          '<div class="speech-bubble">' +
-            '<div class="bubble-top">' +
-              '<span class="stars" aria-label="' + rating + ' csillag">' + stars + '</span>' +
-              '<span class="cat-tag ' + getCatClass(rev.category) + '">' + escapeHtml(rev.category || 'Esküvő') + '</span>' +
-            '</div>' +
-            (rev.pullQuote ? '<blockquote class="bubble-quote">' + escapeHtml(rev.pullQuote) + '</blockquote>' : '') +
-            '<p class="bubble-text">' + escapeHtml(rev.fullText) + '</p>' +
-            '<button type="button" class="expand-btn">Teljes vélemény &#8599;</button>' +
-          '</div>' +
-          '<div class="couple-row">' +
-            '<div class="couple-photo" aria-hidden="true">' +
-              (photo
-                ? '<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(rev.coupleName) + '" data-initials="' + escapeHtml(initials) + '" />'
-                : escapeHtml(initials)) +
-            '</div>' +
-            '<div class="couple-details">' +
-              '<div class="couple-name">' + escapeHtml(rev.coupleName) + '</div>' +
-              '<div class="couple-sub">' + escapeHtml(rev.weddingMeta) + '</div>' +
-            '</div>' +
-          '</div>';
-
-        var photoImg = item.querySelector('.couple-photo img');
-        if (photoImg) {
-          photoImg.addEventListener('error', function () {
-            photoImg.parentElement.textContent = photoImg.getAttribute('data-initials') || '';
-          });
-        }
-
-        item.querySelector('.expand-btn').addEventListener('click', function () {
-          openDetailModal(rev, this);
+      track = document.createElement('div');
+      track.className = 'bubbles-track';
+      for (var p = 0; p < pages; p++) {
+        var pageEl = document.createElement('div');
+        pageEl.className = 'bubbles-page';
+        reviews.slice(p * itemsPerPage, p * itemsPerPage + itemsPerPage).forEach(function (rev, idx) {
+          pageEl.appendChild(buildItem(rev, idx));
         });
-        bubblesGrid.appendChild(item);
-      });
-
-      syncArrows(reviews.length, totalPages);
+        track.appendChild(pageEl);
+      }
+      bubblesGrid.appendChild(track);
+      syncArrows(reviews.length, pages);
+      goToPage(state.currentPage, false);
+      startAuto();
     }
 
-    if (el.sidePrevBtn) el.sidePrevBtn.addEventListener('click', function () { stepPage(-1); });
-    if (el.sideNextBtn) el.sideNextBtn.addEventListener('click', function () { stepPage(1); });
-    if (el.mobilePrevBtn) el.mobilePrevBtn.addEventListener('click', function () { stepPage(-1); });
-    if (el.mobileNextBtn) el.mobileNextBtn.addEventListener('click', function () { stepPage(1); });
+    if (el.sidePrevBtn) el.sidePrevBtn.addEventListener('click', function () { stepPage(-1, false); startAuto(); });
+    if (el.sideNextBtn) el.sideNextBtn.addEventListener('click', function () { stepPage(1, false); startAuto(); });
+    if (el.mobilePrevBtn) el.mobilePrevBtn.addEventListener('click', function () { stepPage(-1, false); startAuto(); });
+    if (el.mobileNextBtn) el.mobileNextBtn.addEventListener('click', function () { stepPage(1, false); startAuto(); });
 
-    renderBubbles(false);
+    var stage = bubblesGrid.parentElement;
+    if (stage) {
+      stage.addEventListener('pointerenter', stopAuto);
+      stage.addEventListener('pointerleave', startAuto);
+      stage.addEventListener('focusin', stopAuto);
+      stage.addEventListener('focusout', startAuto);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    renderBubbles();
   })();
 
   /* =====================================================================
