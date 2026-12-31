@@ -285,17 +285,14 @@ a:focus-visible {
   }
 }
 
-/* Hero – széles kép, lekerekített sarkokkal */
+/* Hero – széles kép, az oldal széléig ér */
 .hero {
-  padding: 0 1rem 1.75rem;
+  padding: 0 0 1.75rem;
 }
 
 .hero-frame {
-  width: min(1600px, 100%);
-  margin-inline: auto;
-  border-radius: 22px;
+  width: 100%;
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
 }
 
 .hero-frame img {
